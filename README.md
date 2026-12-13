@@ -27,6 +27,7 @@
 - [Direct Observation vs. Inference](#direct-observation-vs-inference)
 - [Requirements](#requirements)
 - [MacScope.app](#macscopeapp)
+- [Local development UI preview](#local-development-ui-preview)
 - [Quick Start](#quick-start)
 - [Install the Pinned Toolchain](#install-the-pinned-toolchain)
 - [Command Reference](#command-reference)
@@ -136,6 +137,20 @@ cd app
 xcodegen generate --spec project.yml
 xcodebuild -project MacScope.xcodeproj -scheme MacScope -configuration Debug build
 ```
+
+---
+
+## Local development UI preview
+
+These actual interface captures show a local development build displaying authored QA fixtures. The pictured UI comes from a locally modified working checkout and can differ from this repository's default branch or a packaged release. The displayed inventory, findings and coverage values are fixture data; no scan of the review Mac was performed for these images.
+
+| Development overview | Controlled preparation |
+| --- | --- |
+| [![MacScope local development overview displaying authored QA fixture data](assets/screenshots/overview.png)](assets/screenshots/overview.png) | [![MacScope local development controlled preparation with authored QA fixtures](assets/screenshots/controlled-preparation.png)](assets/screenshots/controlled-preparation.png) |
+
+Captured 2026-12-12 in the isolated `MacScopeUITestFixture` target. This target declares no bundle version. Its controlled preparation was canceled after capture; the dashboard shows the authored device `fixture`, and the displayed completion timestamp belongs to that fixture. No host collector, vulnerability database update or privileged operation ran.
+
+The images document the captured development interface. Native runtime, source-build, scanner, privileged-helper and release validation remain the separate gates described below.
 
 ---
 
